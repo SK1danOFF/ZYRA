@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<title>ZYRA — Взрыв вкуса | Закажи со скидкой 20%</title>
+<meta name="description" content="ZYRA — 8 взрывных фруктовых вкусов. Натуральный газированный лимонад. Скидка 20% на первый заказ!"/>
+<meta name="theme-color" content="#080808"/>
+<meta name="robots" content="index, follow"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+<style>
+:root{
+  --lime:#C8F535;--lime2:#8ED000;
+  --orange:#FF6200;--pink:#FF1A6B;
+  --yellow:#FFD000;--teal:#00EEB0;
+  --bg:#080808;--bg2:#0D0D0D;
+  --muted:rgba(255,255,255,.5);
+  --border:rgba(255,255,255,.08);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(1.2rem, 5vw, 4rem);
+  --banner-height:45px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth; -webkit-text-size-adjust: 100%;}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:#fff;overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased;padding-top:var(--banner-height); padding-bottom: var(--safe-bottom);}
+img{max-width:100%;display:block;pointer-events:none}
+a{text-decoration:none;color:inherit}
+button{cursor:none;border:none;background:none;font-family:inherit}
+
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9000;opacity:.03;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+#cur,#cur2{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+#cur{width:10px;height:10px;background:var(--lime);transition:width .2s,height .2s,background .2s}
+#cur2{width:38px;height:38px;border:1px solid rgba(200,245,53,.3);transition:width .35s var(--ease),height .35s var(--ease)}
+body.hov #cur{width:54px;height:54px;background:var(--orange)}
+body.hov #cur2{width:74px;height:74px;border-color:rgba(255,98,0,.4)}
+
+.promo-banner{background:linear-gradient(90deg,var(--orange),var(--pink));text-align:center;padding:.8rem 1rem;font-size:.85rem;font-weight:700;letter-spacing:.05em;position:fixed;top:0;left:0;right:0;z-index:1000; padding-top: var(--safe-top);}
+.promo-banner span{color:#fff}
+.promo-timer{display:inline-block;margin-left:.8rem;padding:.2rem .6rem;background:rgba(0,0,0,.3);border-radius:6px;font-family:'Anton',sans-serif;letter-spacing:.05em}
+
+.hdr{position:fixed;top:var(--banner-height);left:0;right:0;z-index:500;height:80px;display:flex;align-items:center;padding:0 var(--pad);transition:all .4s var(--ease);border-bottom:1px solid transparent}
+.hdr.on{background:rgba(8,8,8,.95);backdrop-filter:blur(20px);border-color:var(--border);height:70px}
+.hdr-i{max-width:1500px;margin:0 auto;width:100%;display:flex;align-items:center;gap:2rem}
+.logo{display:flex;align-items:center;gap:12px;line-height:1;z-index:501}
+.lbox{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--lime),var(--lime2));display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 0 22px rgba(200,245,53,.45);transform:rotate(-8deg);transition:.35s var(--ease)}
+.logo:hover .lbox{transform:rotate(0) scale(1.1)}
+.ltxt{font-family:'Anton',sans-serif;font-size:2.2rem;letter-spacing:.08em}
+.ltxt em{color:var(--lime);font-style:normal}
+.nav{display:flex;gap:1rem;margin-left:auto}
+.nl{padding:.6rem 1.2rem;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-radius:100px;transition:.3s}
+.nl:hover{color:#fff;background:rgba(255,255,255,.08)}
+.hbtn{padding:.7rem 1.8rem;background:linear-gradient(135deg,var(--lime),var(--lime2));color:#080808;font-size:.8rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border-radius:100px;box-shadow:0 0 26px rgba(200,245,53,.4);transition:.35s var(--ease);white-space:nowrap}
+.hbtn:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 0 52px rgba(200,245,53,.65)}
+.burger{display:none;flex-direction:column;gap:6px;padding:10px;z-index:502}
+.burger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:.35s var(--ease)}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:150px var(--pad) 60px;position:relative;overflow:hidden;background:#080808;gap:2rem}
+.hero::before{content:'';position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(200,245,53,.13) 0%,transparent 70%);top:50%;right:-5%;transform:translateY(-50%);pointer-events:none;animation:hpulse 7s ease-in-out infinite alternate}
+@keyframes hpulse{from{transform:translateY(-50%) scale(1)}to{transform:translateY(-50%) scale(1.18)}}
+.hgrid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(200,245,53,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,245,53,.025) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 90% 90% at 50% 50%,black 30%,transparent 100%)}
+.blob{position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px)}
+.bl1{width:550px;height:550px;background:rgba(200,245,53,.09);top:-120px;right:8%;animation:bfloat 8s ease-in-out infinite alternate}
+.bl2{width:420px;height:420px;background:rgba(255,98,0,.08);bottom:-100px;left:3%;animation:bfloat 11s ease-in-out infinite alternate-reverse}
+@keyframes bfloat{from{transform:translate(0,0) scale(1)}to{transform:translate(20px,-20px) scale(1.15)}}
+.bwrap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bub{position:absolute;border-radius:50%;opacity:.18;animation:bubup linear infinite}
+@keyframes bubup{0%{transform:translateY(0) scale(1);opacity:.18}100%{transform:translateY(-105vh) scale(.4);opacity:0}}
+
+.htxt{position:relative;z-index:3}
+.hpill{display:inline-flex;align-items:center;gap:8px;background:rgba(200,245,53,.08);border:1px solid rgba(200,245,53,.28);border-radius:100px;padding:.4rem 1.2rem;font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--lime);margin-bottom:2rem;animation:fin .9s var(--ease) both .3s}
+.hpdot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:pdot 1.5s ease-in-out infinite}
+@keyframes pdot{0%,100%{opacity:1}50%{opacity:.25}}
+.htitle{font-family:'Anton',sans-serif;font-size:clamp(4rem,11vw,10rem);line-height:.85;letter-spacing:.01em;margin-bottom:1.5rem;animation:fin .9s var(--ease) both .15s}
+.ht1{display:block;color:#fff}
+.ht2{display:block;background:linear-gradient(90deg,var(--lime) 0%,var(--yellow) 45%,var(--orange) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% auto;animation:shimmer 4s linear infinite}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.ht3{display:block;color:#fff}
+.hsub{font-size:1.1rem;color:var(--muted);font-weight:500;line-height:1.8;max-width:460px;margin-bottom:2rem;animation:fin .9s var(--ease) both .4s}
+.hsub strong{color:var(--lime)}
+.hbtns{display:flex;gap:1.2rem;flex-wrap:wrap;animation:fin .9s var(--ease) both .55s}
+.btng{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:1.2rem 2.6rem;background:linear-gradient(135deg,var(--lime),var(--lime2));color:#080808;font-size:.9rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;border-radius:100px;box-shadow:0 0 40px rgba(200,245,53,.45);transition:.35s var(--ease);min-height:56px}
+.btng:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 0 72px rgba(200,245,53,.7)}
+.btng.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,245,53,.7)}70%{box-shadow:0 0 0 15px rgba(200,245,53,0)}100%{box-shadow:0 0 0 0 rgba(200,245,53,0)}}
+.btno{display:inline-flex;align-items:center;gap:10px;padding:1.2rem 2.2rem;border:1.5px solid rgba(255,255,255,.18);color:#fff;font-size:.9rem;font-weight:700;letter-spacing:.05em;border-radius:100px;transition:.35s var(--ease);backdrop-filter:blur(6px);min-height:56px}
+.btno:hover{border-color:var(--lime);color:var(--lime);box-shadow:0 0 30px rgba(200,245,53,.2)}
+.hnums{display:flex;gap:3rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--border);animation:fin .9s var(--ease) both .7s}
+.hnv{font-family:'Anton',sans-serif;font-size:2.5rem;color:var(--lime);line-height:1;letter-spacing:.04em}
+.hnl{font-size:.7rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+@keyframes fin{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.urgency{font-size:.75rem;color:var(--orange);font-weight:700;margin-top:.8rem;display:flex;align-items:center;gap:.4rem;animation:fin .9s var(--ease) both .8s}
+.urgency-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hvis{position:relative;z-index:3;display:flex;justify-content:center;align-items:center;min-height:600px}
+.hring{position:absolute;border-radius:50%;border:1px dashed rgba(200,245,53,.12);animation:hringspin linear infinite}
+.hr1{width:560px;height:560px;animation-duration:28s}
+.hr2{width:430px;height:430px;border-color:rgba(255,98,0,.08);animation-duration:20s;animation-direction:reverse}
+.hr3{width:310px;height:310px;border-color:rgba(255,26,107,.07);animation-duration:35s}
+@keyframes hringspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.orb{position:absolute;font-size:2.2rem;animation:orba linear infinite;transform-origin:0 0;pointer-events:none}
+@keyframes orba{from{transform:rotate(0deg) translateX(260px) rotate(0deg)}to{transform:rotate(360deg) translateX(260px) rotate(-360deg)}}
+.cglow{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(65px);transition:background .6s var(--ease);pointer-events:none}
+.cwrap{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center}
+.bigcan{width:clamp(280px,30vw,420px);height:auto;filter:drop-shadow(0 50px 90px rgba(0,0,0,.75)) drop-shadow(0 0 50px rgba(200,245,53,.15));animation:canfloat 5s ease-in-out infinite;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.bigcan.exit{opacity:0;transform:scale(.86) translateY(22px)}
+@keyframes canfloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-20px) rotate(1.5deg)}}
+.clbl{text-align:center;margin-top:1.8rem;font-family:'Anton',sans-serif;font-size:1.6rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;transition:.4s var(--ease)}
+.clbl small{display:block;font-family:'Montserrat',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+.cdots{display:flex;gap:8px;margin-top:1.8rem;justify-content:center}
+.cdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);border:none;transition:.35s var(--ease);padding:0}
+.cdot.on{background:var(--lime);width:28px;border-radius:4px;box-shadow:0 0 14px var(--lime)}
+.carr{position:absolute;top:42%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;backdrop-filter:blur(10px);transition:.35s var(--ease)}
+.carl{left:-78px}.carr2{right:-78px}
+.carr:hover{background:var(--lime);border-color:var(--lime);color:#080808;transform:translateY(-50%) scale(1.12)}
+
+.mq{padding:1.2rem 0;overflow:hidden;position:relative;z-index:3;background:linear-gradient(90deg,var(--lime),#9fe000,var(--lime));margin-top:var(--banner-height)}
+.mqt{display:flex;white-space:nowrap;animation:mqs 22s linear infinite}
+.mqt:hover{animation-play-state:paused}
+.mqi{display:inline-flex;align-items:center;gap:.8rem;padding:0 1.8rem;font-family:'Anton',sans-serif;font-size:1rem;letter-spacing:.12em;color:#080808;text-transform:uppercase}
+.mqsep{color:#080808;opacity:.35;font-size:1.2rem}
+@keyframes mqs{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.trust{padding:4rem var(--pad);background:var(--bg2);border-bottom:1px solid var(--border)}
+.trust-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;text-align:center}
+.trust-item{padding:1.5rem;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--border);transition:.4s var(--ease)}
+.trust-item:hover{border-color:rgba(200,245,53,.3);transform:translateY(-5px)}
+.trust-num{font-family:'Anton',sans-serif;font-size:3rem;color:var(--lime);line-height:1}
+.trust-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.5rem}
+.partners{max-width:1200px;margin:3rem auto 0;text-align:center}
+.partners p{font-size:.8rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+.partner-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem}
+.partner-logos span{padding:.6rem 1.4rem;background:rgba(255,255,255,.04);border-radius:10px;font-size:.85rem;font-weight:600;color:var(--muted);border:1px solid var(--border)}
+
+.flavors{padding:8rem var(--pad);background:var(--bg2);position:relative;overflow:hidden}
+.flavors::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--lime),var(--orange),var(--pink),var(--teal),var(--yellow))}
+.sech{text-align:center;margin-bottom:5rem}
+.seceye{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--lime);padding:.35rem 1.2rem;background:rgba(200,245,53,.07);border:1px solid rgba(200,245,53,.2);border-radius:100px;margin-bottom:1.2rem}
+.sect{font-family:'Anton',sans-serif;font-size:clamp(2.8rem,7.5vw,6rem);letter-spacing:.025em;line-height:.95}
+.sect em{font-style:normal;background:linear-gradient(90deg,var(--orange),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.secsub{margin-top:1rem;font-size:1rem;color:var(--muted);font-weight:500}
+.flgrid{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.flc{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));border:1px solid rgba(255,255,255,.06);transition:.5s var(--ease);cursor:none;display:flex;flex-direction:column}
+.flc::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,.38);transition:background .5s var(--ease)}
+.flc:hover{transform:translateY(-16px) scale(1.03);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 60px var(--cgl,transparent)}
+.flc:hover::before{background:rgba(0,0,0,.1)}
+.flc:nth-child(even):hover{transform:translateY(-16px) rotate(.6deg) scale(1.03)}
+.flc:nth-child(odd):hover{transform:translateY(-16px) rotate(-.6deg) scale(1.03)}
+.flc.hit::after{content:'🔥 ХИТ';position:absolute;top:15px;right:15px;background:var(--orange);color:#fff;padding:.3rem .7rem;border-radius:8px;font-size:.7rem;font-weight:800;z-index:3}
+.flcimg{padding:3rem 2rem .5rem;display:flex;justify-content:center;align-items:flex-end;min-height:320px;position:relative;z-index:1}
+.flcimg::before{content:attr(data-f);position:absolute;bottom:-8px;right:-6px;font-size:10rem;opacity:.09;line-height:1;pointer-events:none;filter:blur(1px)}
+.flccan{width:145px;filter:drop-shadow(0 22px 44px rgba(0,0,0,.6));transition:.55s var(--ease);position:relative;z-index:2}
+.flc:hover .flccan{transform:translateY(-18px) scale(1.16) rotate(-4deg)}
+.flcbody{padding:1.5rem 1.8rem 2.2rem;position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.flcname{font-family:'Anton',sans-serif;font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;line-height:1;margin-bottom:.45rem}
+.flcdesc{font-size:.85rem;font-weight:500;color:rgba(255,255,255,.6);line-height:1.5;margin-bottom:1.2rem}
+.flcchip{display:inline-flex;align-items:center;gap:5px;padding:.3rem .9rem;border-radius:100px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.15)}
+
+.order-section{padding:6rem var(--pad);background:var(--bg);border-top:1px solid var(--border)}
+.order-form{max-width:900px;margin:0 auto;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:28px;padding:2.5rem}
+.order-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2rem}
+.order-item{display:flex;align-items:center;gap:1rem;padding:1rem;background:rgba(255,255,255,.04);border-radius:16px;border:1px solid var(--border);transition:.3s}
+.order-item:hover{border-color:rgba(200,245,53,.3)}
+.order-item img{width:60px;height:60px;object-fit:contain}
+.order-info{flex:1}
+.order-name{font-size:.85rem;font-weight:700;margin-bottom:.5rem;display:block}
+.order-controls{display:flex;align-items:center;gap:.5rem}
+.qty-btn{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-size:1.4rem;font-weight:700;transition:.3s;display:flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:var(--lime);color:#080808}
+.qty{width:36px;text-align:center;font-size:.95rem;font-weight:700}
+.order-total{display:flex;justify-content:space-between;align-items:center;padding:1.5rem;background:rgba(200,245,53,.08);border-radius:16px;margin-bottom:1.5rem;border:1px solid rgba(200,245,53,.2)}
+.order-total span:first-child{font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.total-price{font-family:'Anton',sans-serif;font-size:2rem;color:var(--lime)}
+.order-note{font-size:.8rem;color:var(--muted);text-align:center;margin-top:1rem}
+
+.why{padding:9rem var(--pad);background:var(--bg);position:relative;overflow:hidden}
+.whygh{position:absolute;font-family:'Anton',sans-serif;font-size:clamp(120px,20vw,240px);letter-spacing:.04em;color:rgba(255,255,255,.017);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none}
+.whyi{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center}
+.whyvis{position:relative;height:560px}
+.wcan{position:absolute;filter:drop-shadow(0 28px 58px rgba(0,0,0,.65));transition:.4s}
+.wc1{width:195px;left:0;top:140px;animation:wf1 6s ease-in-out infinite}
+.wc2{width:215px;left:50%;transform:translateX(-50%);top:20px;z-index:2;animation:wf2 7.5s ease-in-out infinite}
+.wc3{width:188px;right:0;top:160px;animation:wf3 5.5s ease-in-out infinite}
+@keyframes wf1{0%,100%{transform:rotate(-14deg) translateY(0)}50%{transform:rotate(-14deg) translateY(-14px)}}
+@keyframes wf2{0%,100%{transform:translateX(-50%) rotate(3deg) translateY(0)}50%{transform:translateX(-50%) rotate(3deg) translateY(-20px)}}
+@keyframes wf3{0%,100%{transform:rotate(15deg) translateY(0)}50%{transform:rotate(15deg) translateY(-12px)}}
+.whyglow{position:absolute;width:370px;height:370px;border-radius:50%;background:radial-gradient(circle,rgba(200,245,53,.1),transparent);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;filter:blur(35px)}
+.feat{display:flex;gap:1.4rem;align-items:flex-start;padding:1.6rem;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid var(--border);transition:.45s var(--ease)}
+.feat:hover{background:rgba(200,245,53,.055);border-color:rgba(200,245,53,.22);transform:translateX(10px)}
+.fico{width:54px;height:54px;border-radius:16px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.feat h4{font-size:1rem;font-weight:800;margin-bottom:.35rem}
+.feat p{font-size:.85rem;font-weight:500;color:var(--muted);line-height:1.65}
+
+.stats{padding:5.5rem var(--pad);background:linear-gradient(135deg,#0a1600,var(--bg));position:relative;overflow:hidden}
+.stats::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 100% at 50% 50%,rgba(200,245,53,.055),transparent)}
+.statswrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);border-radius:28px;overflow:hidden;position:relative;z-index:1}
+.stat{padding:3.5rem 2rem;background:rgba(0,0,0,.4);text-align:center;transition:.4s var(--ease)}
+.stat:hover{background:rgba(200,245,53,.05)}
+.sn{font-family:'Anton',sans-serif;font-size:4.2rem;line-height:1;letter-spacing:.03em;background:linear-gradient(135deg,var(--lime),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.su{font-family:'Anton',sans-serif;font-size:2.3rem;color:var(--orange);vertical-align:super;line-height:0}
+.sl{margin-top:.7rem;font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+.testi{padding:7.5rem var(--pad);background:var(--bg2);overflow:hidden}
+.tg{max-width:1500px;margin:3rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.tc{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:28px;padding:2.2rem;position:relative;overflow:hidden;transition:.45s var(--ease)}
+.tc::after{content:'"';position:absolute;top:-15px;right:18px;font-family:'Anton',sans-serif;font-size:9rem;color:var(--lime);opacity:.055;line-height:1}
+.tc:hover{border-color:rgba(200,245,53,.25);transform:translateY(-10px);box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 40px rgba(200,245,53,.05)}
+.tcs{font-size:.85rem;letter-spacing:3px;margin-bottom:1rem;color:var(--yellow)}
+.tct{font-size:.95rem;font-weight:500;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:1.5rem;position:relative;z-index:1}
+.tca{display:flex;align-items:center;gap:.9rem}
+.tcav{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-size:1.15rem;flex-shrink:0;border:2px solid rgba(255,255,255,.1)}
+.tcn{font-size:.9rem;font-weight:800}
+.tcf{font-size:.75rem;font-weight:700;color:var(--muted);margin-top:.2rem}
+
+.contact{padding:9rem var(--pad);background:var(--bg);position:relative;overflow:hidden}
+.cfdeco{position:absolute;font-size:20rem;opacity:.025;pointer-events:none;user-select:none;line-height:1;animation:cfdrift 12s ease-in-out infinite alternate}
+.cfd1{top:-4rem;right:2%}.cfd2{bottom:-4rem;left:1%;animation-direction:alternate-reverse}
+@keyframes cfdrift{from{transform:rotate(0) scale(1)}to{transform:rotate(18deg) scale(1.08)}}
+.contacti{max-width:1300px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:7rem;align-items:start}
+.chlist{margin:2.5rem 0;display:flex;flex-direction:column;gap:1rem}
+.ch{display:flex;align-items:center;gap:1.1rem;padding:1.15rem 1.5rem;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:18px;font-size:.9rem;font-weight:600;color:rgba(255,255,255,.7);transition:.4s var(--ease)}
+.ch:hover{border-color:rgba(200,245,53,.3);color:#fff;background:rgba(200,245,53,.04);transform:translateX(7px)}
+.chi{width:44px;height:44px;border-radius:13px;background:rgba(200,245,53,.08);border:1px solid rgba(200,245,53,.18);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.socs{display:flex;gap:.75rem;margin-top:.75rem}
+.soc{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;transition:.4s var(--ease)}
+.soc:hover{border-color:var(--lime);background:rgba(200,245,53,.1);transform:translateY(-5px) scale(1.1);box-shadow:0 10px 28px rgba(200,245,53,.2)}
+.fbox{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:28px;padding:2.8rem}
+.fbt{font-family:'Anton',sans-serif;font-size:2.2rem;letter-spacing:.04em;margin-bottom:.4rem}
+.fbt span{color:var(--lime)}
+.fbs{font-size:.85rem;color:var(--muted);font-weight:500;margin-bottom:2.2rem}
+.fg{display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.1rem}
+.fg label{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.32)}
+.fg input,.fg textarea,.fg select{padding:.9rem 1.15rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:16px;color:#fff;font-family:'Montserrat',sans-serif;font-size:16px;font-weight:500;outline:none;resize:none;transition:.35s var(--ease); width: 100%;}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.18)}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--lime);background:rgba(200,245,53,.05);box-shadow:0 0 0 3px rgba(200,245,53,.1)}
+.fg select option{background:var(--bg2)}
+.fgrow{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.bsub{width:100%;padding:1.1rem;background:linear-gradient(135deg,var(--lime),var(--lime2));color:#080808;font-family:'Montserrat',sans-serif;font-size:.9rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;border-radius:100px;cursor:none;box-shadow:0 0 40px rgba(200,245,53,.4);transition:.35s var(--ease);display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px}
+.bsub:hover{transform:translateY(-3px);box-shadow:0 0 70px rgba(200,245,53,.65)}
+.bsub:disabled{opacity:.5;cursor:not-allowed}
+.fn{text-align:center;margin-top:.9rem;font-size:.75rem;color:var(--muted);font-weight:500}
+.fok{display:none;margin-top:1rem;padding:1.3rem;background:rgba(200,245,53,.07);border:1px solid rgba(200,245,53,.25);border-radius:16px;text-align:center;font-weight:700;font-size:.9rem;color:var(--lime)}
+.fok.show{display:block}
+.ferr{display:none;margin-top:1rem;padding:1.3rem;background:rgba(255,98,0,.15);border:1px solid rgba(255,98,0,.35);border-radius:16px;text-align:center;font-weight:700;font-size:.9rem;color:var(--orange)}
+.ferr.show{display:block}
+
+.footer{background:#050505;border-top:1px solid var(--border);padding:5rem var(--pad) 2.5rem}
+.ft{max-width:1500px;margin:0 auto}
+.fttop{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:3.5rem;padding-bottom:3.5rem;border-bottom:1px solid var(--border)}
+.ftb p{font-size:.85rem;color:var(--muted);font-weight:500;line-height:1.85;margin-top:1rem;max-width:280px}
+.ftsc{display:flex;gap:.65rem;margin-top:1.8rem}
+.ftsi{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:.35s var(--ease)}
+.ftsi:hover{background:var(--lime);border-color:var(--lime);transform:translateY(-3px)}
+.fccol h5{font-family:'Anton',sans-serif;font-size:.95rem;letter-spacing:.09em;text-transform:uppercase;color:var(--lime);margin-bottom:1.3rem}
+.fccol a{display:block;font-size:.85rem;font-weight:500;color:var(--muted);margin-bottom:.6rem;transition:color .3s}
+.fccol a:hover{color:#fff}
+.ftbot{display:flex;justify-content:space-between;align-items:center;padding-top:2.5rem;flex-wrap:wrap;gap:1rem}
+.ftc{font-size:.8rem;color:rgba(255,255,255,.2);font-weight:500}
+.ftl{display:flex;gap:2rem}
+.ftl a{font-size:.8rem;color:rgba(255,255,255,.2);font-weight:500;transition:color .3s}
+.ftl a:hover{color:rgba(255,255,255,.55)}
+
+.sticky-cta{position:fixed;bottom:30px;right:30px;z-index:999;opacity:0;transform:translateY(100px);transition:.4s var(--ease)}
+.sticky-cta.visible{opacity:1;transform:translateY(0)}
+.sticky-cta .btng{padding:1rem 1.8rem;font-size:.85rem;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+
+.mobile-cta{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:999;display:none;width:90%;max-width:400px}
+@media(max-width:768px){.mobile-cta{display:block}}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rv.v{opacity:1;transform:none}
+.rv:nth-child(2){transition-delay:.07s}.rv:nth-child(3){transition-delay:.14s}
+.rv:nth-child(4){transition-delay:.21s}.rv:nth-child(5){transition-delay:.28s}
+.rv:nth-child(6){transition-delay:.35s}.rv:nth-child(7){transition-delay:.42s}
+.rv:nth-child(8){transition-delay:.49s}
+
+@media(max-width:1200px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:120px}
+  .hvis{order:-1;min-height:520px}
+  .hsub{margin:0 auto 2rem}
+  .hbtns{justify-content:center}
+  .hnums{justify-content:center}
+  .flgrid{grid-template-columns:repeat(2,1fr)}
+  .trust-grid{grid-template-columns:1fr;max-width:400px}
+  .whyi{grid-template-columns:1fr;gap:4rem}
+  .whyvis{order:-1;height:440px}
+  .statswrap{grid-template-columns:repeat(2,1fr)}
+  .tg{grid-template-columns:1fr 1fr}
+  .tc:last-child{display:none}
+  .contacti{grid-template-columns:1fr;gap:4rem}
+  .fttop{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .order-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .hdr{top:40px}
+  .nav{display:none;position:fixed;top:40px;left:0;right:0;bottom:0;background:rgba(8,8,8,.98);backdrop-filter:blur(28px);flex-direction:column;padding:100px 2rem 2rem;gap:.4rem;z-index:499;align-items:center}
+  .nav.open{display:flex}
+  .hbtn{display:none}
+  .burger{display:flex}
+  .carl,.carr2{display:none}
+  .fgrow{grid-template-columns:1fr}
+  .fttop{grid-template-columns:1fr}
+  .ftbot{flex-direction:column;text-align:center}
+  .ftl{flex-direction:column;gap:.6rem}
+  .flgrid{gap:1rem}
+  .hnums{flex-wrap:wrap;justify-content:center;gap:1.5rem}
+  .htitle{font-size:clamp(3rem,12vw,6rem)}
+  .trust{padding:3rem var(--pad)}
+  .order-form{padding:1.5rem}
+  .sticky-cta{bottom:100px;right:20px}
+  .hero{padding-top:120px}
+  .mq{margin-top:40px}
+}
+@media(max-width:520px){
+  .flgrid{grid-template-columns:1fr;max-width:340px;margin:0 auto}
+  .tg{grid-template-columns:1fr}
+  .tc:last-child{display:block}
+  .statswrap{grid-template-columns:1fr 1fr}
+  .bigcan{width:clamp(230px,60vw,310px)}
+  .whyvis{height:350px}
+  .wcan{width:120px !important}
+  .wc1{top:80px !important}
+  .wc3{top:80px !important}
+  .promo-banner{font-size:.75rem;padding:.6rem}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<div class="promo-banner">🔥 СКИДКА 20% НА ПЕРВЫЙ ЗАКАЗ <span class="promo-timer" id="promoTimer">04:23:15</span></div>
+
+<header class="hdr" id="hdr">
+  <div class="hdr-i">
+    <a href="#" class="logo"><div class="lbox">🌿</div><div class="ltxt">ZY<em>RA</em></div></a>
+    <nav class="nav" id="nav">
+      <a href="#hero" class="nl">Главная</a>
+      <a href="#flavors" class="nl">Вкусы</a>
+      <a href="#order" class="nl">Заказать</a>
+      <a href="#why" class="nl">О нас</a>
+      <a href="#contact" class="nl">Контакты</a>
+    </nav>
+    <a href="#order" class="hbtn">🛒 Заказать</a>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hgrid"></div>
+  <div class="blob bl1"></div><div class="blob bl2"></div>
+  <div class="bwrap" id="bwrap"></div>
+  <div class="htxt">
+    <div class="hpill"><div class="hpdot"></div>Carbonated Lemonade · 8 вкусов</div>
+    <h1 class="htitle"><span class="ht1">Взрыв</span><span class="ht2">Настоящего</span><span class="ht3">Вкуса</span></h1>
+    <p class="hsub">ZYRA — это не просто газировка.<br/>Это <strong>живые фрукты</strong> в каждой банке.<br/>Натуральные, дерзкие, настоящие.</p>
+    <div class="hbtns">
+      <a href="#order" class="btng pulse">🛒 Заказать со скидкой 20%</a>
+      <a href="#flavors" class="btno">🍹 Выбрать вкус</a>
+    </div>
+    <div class="urgency"><div class="urgency-dot"></div><span>🔥 Осталось 47 ящиков по акции</span></div>
+    <div class="hnums">
+      <div><div class="hnv" data-target="50000">0</div><div class="hnl">банок продано</div></div>
+      <div><div class="hnv" data-target="100">0</div><div class="hnl">% натурально</div></div>
+      <div><div class="hnv" data-target="4.9">0</div><div class="hnl">★ рейтинг</div></div>
+    </div>
+  </div>
+  <div class="hvis">
+    <div class="hring hr1"></div><div class="hring hr2"></div><div class="hring hr3"></div>
+    <div class="orb" style="animation-duration:10s;animation-delay:0s">🍊</div>
+    <div class="orb" style="animation-duration:13s;animation-delay:-4s">🍓</div>
+    <div class="orb" style="animation-duration:9s;animation-delay:-7s">🥝</div>
+    <div class="orb" style="animation-duration:15s;animation-delay:-2s">🥭</div>
+    <div class="cglow" id="cglow"></div>
+    <div class="cwrap">
+      <button class="carr carl" id="caL" aria-label="Предыдущий вкус">←</button>
+      <img src="DSC_8633-2-Photoroom.png" alt="ZYRA" class="bigcan" id="mainCan"/>
+      <button class="carr carr2" id="caR" aria-label="Следующий вкус">→</button>
+      <div class="clbl" id="clbl">KIWI LIME<small>🥝 Свежесть тропиков</small></div>
+      <div class="cdots" id="cdots"></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true">
+  <div class="mqt">
+    <div class="mqi">🥝 Kiwi Lime<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🍓 Клубника Банан<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🥭 Манго Маракуйя<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🍹 Мохито Клубничный<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🌿 Мохито<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🍷 Анар<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🫐 Жидекті<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🍊 Mango Orange<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">⚡ Скидка 20%<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🥝 Kiwi Lime<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🍓 Клубника Банан<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🥭 Манго Маракуйя<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🍹 Мохито Клубничный<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🌿 Мохито<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🍷 Анар<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🫐 Жидекті<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">🍊 Mango Orange<span class="mqsep"> ✦ </span></div>
+    <div class="mqi">⚡ Скидка 20%<span class="mqsep"> ✦ </span></div>
+  </div>
+</div>
+
+<section class="trust">
+  <div class="trust-grid">
+    <div class="trust-item rv"><div class="trust-num" data-target="50000">0</div><div class="trust-label">банок продано</div></div>
+    <div class="trust-item rv"><div class="trust-num" data-target="4.9">0</div><div class="trust-label">★ рейтинг в Instagram</div></div>
+    <div class="trust-item rv"><div class="trust-num" data-target="120">0</div><div class="trust-label">точек продаж</div></div>
+  </div>
+  <div class="partners rv">
+    <p>Наши партнёры:</p>
+    <div class="partner-logos">
+      <span>🏪 Magnum</span><span>🏪 Small</span><span>🏪 Flip</span>
+      <span>🍽️ Burger King</span><span>🍽️ KFC</span><span>🍽️ Coffee Boom</span>
+    </div>
+  </div>
+</section>
+
+<section class="flavors" id="flavors">
+  <div class="sech">
+    <div class="seceye">🍋 Вся коллекция</div>
+    <h2 class="sect">8 <em>дерзких</em> вкусов</h2>
+    <p class="secsub">Каждый — маленькое фруктовое приключение</p>
+  </div>
+  <div class="flgrid">
+    <div class="flc rv hit" style="--c1:#091f00;--c2:#173f08;--cgl:rgba(100,200,0,.35)"><div class="flcimg" data-f="🥝"><img src="DSC_8633-2-Photoroom.png" alt="Kiwi Lime" class="flccan"/></div><div class="flcbody"><div class="flcname">Kiwi Lime</div><div class="flcdesc">Терпкий киви + освежающий лайм — взрыв зелёной свежести</div><div class="flcchip">🥝 Освежающий</div></div></div>
+    <div class="flc rv hit" style="--c1:#280800;--c2:#561000;--cgl:rgba(255,50,30,.3)"><div class="flcimg" data-f="🍓"><img src="DSC_8630-2-Photoroom.png" alt="Клубника Банан" class="flccan"/></div><div class="flcbody"><div class="flcname">Клубника Банан</div><div class="flcdesc">Сочная клубника встречает нежный банан — сладкий хит</div><div class="flcchip">🍓 Сладкий</div></div></div>
+    <div class="flc rv" style="--c1:#261800;--c2:#523500;--cgl:rgba(255,180,0,.3)"><div class="flcimg" data-f="🥭"><img src="DSC_8634-2-Photoroom.png" alt="Манго Маракуйя" class="flccan"/></div><div class="flcbody"><div class="flcname">Манго Маракуйя</div><div class="flcdesc">Тропический манго + экзотическая маракуйя — отпуск в банке</div><div class="flcchip">🌴 Тропический</div></div></div>
+    <div class="flc rv" style="--c1:#0e1e00;--c2:#200a00;--cgl:rgba(200,50,100,.25)"><div class="flcimg" data-f="🍹"><img src="DSC_8635-Photoroom.png" alt="Мохито Клубничный" class="flccan"/></div><div class="flcbody"><div class="flcname">Мохито Клубничный</div><div class="flcdesc">Мятный мохито + клубника — вечеринка без алкоголя</div><div class="flcchip">🎉 Праздничный</div></div></div>
+    <div class="flc rv" style="--c1:#001a0d;--c2:#003520;--cgl:rgba(0,200,120,.25)"><div class="flcimg" data-f="🌿"><img src="DSC_8636-Photoroom.png" alt="Мохито" class="flccan"/></div><div class="flcbody"><div class="flcname">Мохито</div><div class="flcdesc">Классика — мята, лайм, искры карбонизации</div><div class="flcchip">🍃 Классика</div></div></div>
+    <div class="flc rv" style="--c1:#180000;--c2:#360000;--cgl:rgba(220,30,30,.3)"><div class="flcimg" data-f="🍷"><img src="DSC_8637-Photoroom.png" alt="Анар" class="flccan"/></div><div class="flcbody"><div class="flcname">Анар</div><div class="flcdesc">Гранатовый взрыв — насыщенный, глубокий, запоминающийся</div><div class="flcchip">💎 Насыщенный</div></div></div>
+    <div class="flc rv" style="--c1:#130018;--c2:#290032;--cgl:rgba(160,30,140,.3)"><div class="flcimg" data-f="🫐"><img src="DSC_8638-2-Photoroom.png" alt="Жидекті" class="flccan"/></div><div class="flcbody"><div class="flcname">Жидекті</div><div class="flcdesc">Дикие лесные ягоды — черника, малина, ежевика вместе</div><div class="flcchip">🫐 Лесной</div></div></div>
+    <div class="flc rv" style="--c1:#261000;--c2:#4c2200;--cgl:rgba(255,140,0,.3)"><div class="flcimg" data-f="🍊"><img src="DSC_8640-2-Photoroom.png" alt="Mango Orange" class="flccan"/></div><div class="flcbody"><div class="flcname">Mango Orange</div><div class="flcdesc">Солнечный апельсин + манго — чистая энергия каждого дня</div><div class="flcchip">☀️ Бодрящий</div></div></div>
+  </div>
+</section>
+
+<section class="order-section" id="order">
+  <div class="sech">
+    <div class="seceye">🛒 Быстрый заказ</div>
+    <h2 class="sect">Собери свой <em>ящик</em></h2>
+    <p class="secsub">Минимальный заказ — 1 ящик (12 банок)</p>
+  </div>
+  <div class="order-form rv">
+    <div class="order-grid" id="orderGrid"></div>
+    <div class="order-total"><span>Итого:</span><span class="total-price" id="totalPrice">0 ₸</span></div>
+    <button type="button" class="bsub pulse" id="orderBtn">📦 Отправить заказ в Telegram</button>
+    <p class="order-note">💚 Бесплатная доставка от 5 ящиков | Также можно заказать в WhatsApp</p>
+    <div class="fok" id="orderOk">✅ Заказ отправлен! Скоро свяжемся с вами.</div>
+    <div class="ferr" id="orderErr">❌ Ошибка отправки. Напишите в WhatsApp: +7 (995) 343-27-96</div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="whygh">ZYRA ZYRA</div>
+  <div class="whyi">
+    <div class="whyvis rv">
+      <div class="whyglow"></div>
+      <img src="DSC_8636-Photoroom.png" class="wcan wc1" alt=""/>
+      <img src="DSC_8634-2-Photoroom.png" class="wcan wc2" alt=""/>
+      <img src="DSC_8640-2-Photoroom.png" class="wcan wc3" alt=""/>
+    </div>
+    <div>
+      <div class="seceye">💚 Наши принципы</div>
+      <h2 class="sect" style="text-align:left;margin-bottom:1rem">Почему<br/><em>ZYRA?</em></h2>
+      <p style="font-size:1rem;color:var(--muted);font-weight:500;line-height:1.9;margin-bottom:2rem">Мы создавали ZYRA с одной целью — дать людям напиток, который вкусом напоминает сам фрукт. Никакого синтетического привкуса.</p>
+      <div style="display:flex;flex-direction:column;gap:1.1rem">
+        <div class="feat rv"><div class="fico" style="background:rgba(200,245,53,.1)">🌱</div><div><h4>Натуральные экстракты</h4><p>Только настоящие фруктовые соки — никаких «идентичных натуральным»</p></div></div>
+        <div class="feat rv"><div class="fico" style="background:rgba(255,98,0,.1)">⚡</div><div><h4>Контроль сахара</h4><p>Тщательно выверенный баланс — сладко, но без чувства вины</p></div></div>
+        <div class="feat rv"><div class="fico" style="background:rgba(255,26,107,.1)">🎯</div><div><h4>Строгий контроль качества</h4><p>Каждая партия — многоступенчатая проверка</p></div></div>
+        <div class="feat rv"><div class="fico" style="background:rgba(0,238,176,.1)">🌍</div><div><h4>Растём вместе с вами</h4><p>Уже в 3 странах. Больше вкусов каждый сезон</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="statswrap">
+    <div class="stat rv"><div class="sn" data-target="8">0</div><span class="su">+</span><div class="sl">вкусов</div></div>
+    <div class="stat rv"><div class="sn" data-target="500">0</div><span class="su">мл</span><div class="sl">в банке</div></div>
+    <div class="stat rv"><div class="sn" data-target="100">0</div><span class="su">%</span><div class="sl">натуральных</div></div>
+    <div class="stat rv"><div class="sn" data-target="3">0</div><span class="su">🌍</span><div class="sl">страны</div></div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="sech">
+    <div class="seceye">💬 Отзывы</div>
+    <h2 class="sect">Люди <em>любят</em> ZYRA</h2>
+  </div>
+  <div class="tg">
+    <div class="tc rv"><div class="tcs">★★★★★</div><p class="tct">«Kiwi Lime — это просто феноменально! Наконец-то газировка с реальным вкусом. Беру ящиками. Дочка не даёт покупать другое.»</p><div class="tca"><div class="tcav" style="background:linear-gradient(135deg,#173f08,#091f00)">А</div><div><div class="tcn">Айгерим К.</div><div class="tcf">🥝 Kiwi Lime</div></div></div></div>
+    <div class="tc rv"><div class="tcs">★★★★★</div><p class="tct">«Манго Маракуйя — это другое измерение! Как будто настоящий фрукт пьёшь. Подруги все теперь спрашивают где беру 😂»</p><div class="tca"><div class="tcav" style="background:linear-gradient(135deg,#523500,#261800)">С</div><div><div class="tcn">Сания М.</div><div class="tcf">🥭 Манго Маракуйя</div></div></div></div>
+    <div class="tc rv"><div class="tcs">★★★★★</div><p class="tct">«Попробовал все 8 — ни один не разочаровал. Клубничный Мохито для вечеринок — это просто бомба. Всем рекомендую.»</p><div class="tca"><div class="tcav" style="background:linear-gradient(135deg,#200a00,#0e1e00)">Д</div><div><div class="tcn">Данияр Т.</div><div class="tcf">🍹 Мохито Клубничный</div></div></div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="cfdeco cfd1">🍊</div>
+  <div class="cfdeco cfd2">🥝</div>
+  <div class="contacti">
+    <div class="rv">
+      <div class="seceye">📬 Контакты</div>
+      <h2 class="sect" style="text-align:left;margin-bottom:1.2rem">Давай<br/><em>поговорим!</em></h2>
+      <p style="font-size:.95rem;color:var(--muted);font-weight:500;line-height:1.9">Оптовые заказы, партнёрство или просто хочешь поздороваться — мы на связи.</p>
+      <div class="chlist">
+        <a href="mailto:info@zyra-drinks.com" class="ch"><div class="chi">✉️</div><div><div style="font-size:.7rem;color:var(--muted)">Email</div><div>info@zyra-drinks.com</div></div></a>
+        <a href="tel:+79953432796" class="ch"><div class="chi">📞</div><div><div style="font-size:.7rem;color:var(--muted)">Позвонить</div><div>+7 (995) 343-27-96</div></div></a>
+        <a href="https://wa.me/79953432796" class="ch" target="_blank" rel="noopener noreferrer"><div class="chi">💬</div><div><div style="font-size:.7rem;color:var(--muted)">WhatsApp</div><div>Написать в WhatsApp</div></div></a>
+        <a href="https://t.me/+p06kEYrywUg2ZWNi" class="ch" target="_blank" rel="noopener noreferrer"><div class="chi">✈️</div><div><div style="font-size:.7rem;color:var(--muted)">Telegram</div><div>Наш канал</div></div></a>
+        <a href="https://www.instagram.com/zyra.lemonade.kz?igsh=bWYzajBsbnBmZGxk" class="ch" target="_blank" rel="noopener noreferrer"><div class="chi">📷</div><div><div style="font-size:.7rem;color:var(--muted)">Instagram</div><div>@zyra.lemonade.kz</div></div></a>
+      </div>
+      <div class="socs">
+        <a href="https://www.instagram.com/zyra.lemonade.kz?igsh=bWYzajBsbnBmZGxk" class="soc" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+        <a href="https://t.me/+p06kEYrywUg2ZWNi" class="soc" target="_blank" rel="noopener noreferrer" aria-label="Telegram">✈️</a>
+        <a href="https://tiktok.com/@zyra_drinks" class="soc" target="_blank" rel="noopener noreferrer" aria-label="TikTok">🎵</a>
+        <a href="https://wa.me/79953432796" class="soc" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="fbox rv">
+      <div class="fbt">Получи <span>скидку 20%</span> на первый заказ 🎁</div>
+      <div class="fbs">Оставь контакты — отправим промокод в Telegram</div>
+      <form id="cForm">
+        <div class="fgrow">
+          <div class="fg"><label>Имя</label><input type="text" id="formName" placeholder="Ваше имя" required/></div>
+          <div class="fg"><label>Телефон</label><input type="tel" id="formPhone" placeholder="+7 (___) ___-__-__" required/></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" id="formEmail" placeholder="email@example.com"/></div>
+        <div class="fg"><label>Тема</label><select id="formSubject"><option value="">Выберите...</option><option>Оптовый заказ</option><option>Партнёрство</option><option>Вопрос о продукте</option><option>Другое</option></select></div>
+        <div class="fg"><label>Сообщение</label><textarea id="formMessage" rows="4" placeholder="Чем можем помочь?"></textarea></div>
+        <button type="submit" class="bsub" id="formSubmit">🎁 Получить скидку 20%</button>
+        <p class="fn">🔒 Ваши данные защищены и не передаются третьим лицам</p>
+        <div class="fok" id="fOk">✅ Заявка отправлена! Скоро свяжемся с вами.</div>
+        <div class="ferr" id="fErr">❌ Ошибка отправки. Попробуйте позже или напишите в WhatsApp.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="ft">
+    <div class="fttop">
+      <div class="ftb">
+        <a href="#" class="logo"><div class="lbox" style="width:34px;height:34px;font-size:1rem">🌿</div><div class="ltxt" style="font-size:1.65rem">ZY<em>RA</em></div></a>
+        <p>Газированные лимонады с настоящими фруктами. Вкус, который вдохновляет с первого глотка.</p>
+        <div class="ftsc">
+          <a href="https://www.instagram.com/zyra.lemonade.kz?igsh=bWYzajBsbnBmZGxk" class="ftsi" target="_blank" rel="noopener noreferrer">📷</a>
+          <a href="https://t.me/+p06kEYrywUg2ZWNi" class="ftsi" target="_blank" rel="noopener noreferrer">✈️</a>
+          <a href="https://tiktok.com/@zyra_drinks" class="ftsi" target="_blank" rel="noopener noreferrer">🎵</a>
+          <a href="https://wa.me/79953432796" class="ftsi" target="_blank" rel="noopener noreferrer">💬</a>
+        </div>
+      </div>
+      <div class="fccol"><h5>Вкусы</h5>
+        <a href="#flavors">Kiwi Lime</a><a href="#flavors">Клубника Банан</a><a href="#flavors">Манго Маракуйя</a>
+        <a href="#flavors">Мохито Клубничный</a><a href="#flavors">Мохито</a>
+        <a href="#flavors">Анар</a><a href="#flavors">Жидекті</a><a href="#flavors">Mango Orange</a>
+      </div>
+      <div class="fccol"><h5>Компания</h5>
+        <a href="#why">О нас</a><a href="#">Производство</a><a href="#contact">Партнёрам</a>
+        <a href="#">Карьера</a><a href="#">Пресс-центр</a>
+      </div>
+      <div class="fccol"><h5>Контакты</h5>
+        <a href="mailto:info@zyra-drinks.com">✉️ info@zyra-drinks.com</a>
+        <a href="tel:+79953432796">📞 +7 (995) 343-27-96</a>
+        <a href="#">📍 Алматы, Казахстан</a>
+      </div>
+    </div>
+    <div class="ftbot">
+      <p class="ftc">© 2025 ZYRA Drinks. Все права защищены.</p>
+      <div class="ftl">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Условия использования</a>
+        <a href="#">Карта сайта</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#order" class="btng sticky-cta" id="stickyCta">🛒 Заказать</a>
+<a href="#order" class="btng pulse mobile-cta">🛒 Заказать со скидкой 20%</a>
+
+<script>
+// ============================================
+// ⚙️ TELEGRAM BOT CONFIGURATION
+// ============================================
+const TG_BOT_TOKEN = '8743084984:AAE9k29AXGJrVD1T4hDhsqPW1mNGBnIkcUA';
+const TG_CHAT_ID = '-1003488115084'; // Твой ID канала
+const WHATSAPP_NUMBER = '79953432796'; // Твой номер WhatsApp
+// ============================================
+
+const isTouch='ontouchstart' in window||navigator.maxTouchPoints>0;
+if(!isTouch){
+  const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
+  let mx=0,my=0,cx=0,cy=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+  (function loop(){cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur2.style.left=cx+'px';cur2.style.top=cy+'px';requestAnimationFrame(loop)})();
+  document.querySelectorAll('a,button,.flc,.feat,.tc,.stat,.order-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+  });
+  window.addEventListener('mousemove',e=>{
+    const x=(e.clientX/innerWidth-.5)*28,y=(e.clientY/innerHeight-.5)*28;
+    const bl1=document.querySelector('.bl1');
+    const bl2=document.querySelector('.bl2');
+    if(bl1 && bl2){
+        bl1.style.transform=`translate(${x}px,${y}px) scale(1)`;
+        bl2.style.transform=`translate(${-x*.6}px,${-y*.6}px) scale(1)`;
+    }
+  },{passive:true});
+}else{
+  document.getElementById('cur').style.display='none';
+  document.getElementById('cur2').style.display='none';
+}
+
+const hdr=document.getElementById('hdr');
+window.addEventListener('scroll',()=>hdr.classList.toggle('on',scrollY>40),{passive:true});
+
+const burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');nav.classList.toggle('open')});
+nav.querySelectorAll('.nl').forEach(l=>l.addEventListener('click',()=>{burger.classList.remove('open');nav.classList.remove('open')}));
+
+const bw=document.getElementById('bwrap');
+const bc=['#C8F535','#FF6200','#FF1A6B','#FFD000','#00EEB0'];
+for(let i=0;i<24;i++){const b=document.createElement('div');b.className='bub';const sz=3+Math.random()*18;b.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;bottom:${-5-Math.random()*20}px;animation-duration:${9+Math.random()*16}s;animation-delay:${Math.random()*14}s;background:${bc[i%bc.length]};border-radius:50%`;bw.appendChild(b)}
+
+const CANS=[
+  {src:'DSC_8633-2-Photoroom.png',name:'KIWI LIME',sub:'🥝 Свежесть тропиков',g:'rgba(130,210,0,.42)'},
+  {src:'DSC_8630-2-Photoroom.png',name:'КЛУБНИКА БАНАН',sub:'🍓 Сладкий хит',g:'rgba(255,50,30,.38)'},
+  {src:'DSC_8634-2-Photoroom.png',name:'МАНГО МАРАКУЙЯ',sub:'🥭 Тропический взрыв',g:'rgba(255,170,0,.38)'},
+  {src:'DSC_8635-Photoroom.png',name:'МОХИТО КЛУБНИЧНЫЙ',sub:'🍹 Праздник в банке',g:'rgba(180,40,80,.32)'},
+  {src:'DSC_8636-Photoroom.png',name:'МОХИТО',sub:'🌿 Классика жанра',g:'rgba(0,180,80,.38)'},
+  {src:'DSC_8637-Photoroom.png',name:'АНАР',sub:'🍷 Гранатовая сила',g:'rgba(200,20,20,.38)'},
+  {src:'DSC_8638-2-Photoroom.png',name:'ЖИДЕКТІ',sub:'🫐 Лесные ягоды',g:'rgba(150,20,140,.32)'},
+  {src:'DSC_8640-2-Photoroom.png',name:'MANGO ORANGE',sub:'🍊 Солнечная энергия',g:'rgba(255,140,0,.38)'},
+];
+const FLAVOR_NAMES=['Kiwi Lime','Клубника Банан','Манго Маракуйя','Мохито Клубничный','Мохито','Анар','Жидекті','Mango Orange'];
+const FLAVOR_IMAGES=['DSC_8633-2-Photoroom.png','DSC_8630-2-Photoroom.png','DSC_8634-2-Photoroom.png','DSC_8635-Photoroom.png','DSC_8636-Photoroom.png','DSC_8637-Photoroom.png','DSC_8638-2-Photoroom.png','DSC_8640-2-Photoroom.png'];
+const mc=document.getElementById('mainCan'),clbl=document.getElementById('clbl'),cgl=document.getElementById('cglow'),cdt=document.getElementById('cdots');
+let ci=0,ct;
+CANS.forEach((_,i)=>{const d=document.createElement('button');d.className='cdot'+(i===0?' on':'');d.addEventListener('click',()=>{clearInterval(ct);go(i);startT()});cdt.appendChild(d)});
+function setG(g){cgl.style.background=`radial-gradient(circle,${g},transparent 70%)`}
+setG(CANS[0].g);
+function go(idx){
+  const dots=cdt.querySelectorAll('.cdot');
+  dots[ci].classList.remove('on');
+  ci=(idx+CANS.length)%CANS.length;
+  const c=CANS[ci];
+  mc.classList.add('exit');
+  setTimeout(()=>{mc.src=c.src;clbl.innerHTML=`${c.name}<small>${c.sub}</small>`;setG(c.g);mc.classList.remove('exit')},360);
+  dots[ci].classList.add('on');
+}
+function startT(){ct=setInterval(()=>go(ci+1),4200)}
+startT();
+document.getElementById('caL').addEventListener('click',()=>{clearInterval(ct);go(ci-1);startT()});
+document.getElementById('caR').addEventListener('click',()=>{clearInterval(ct);go(ci+1);startT()});
+
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v')}),{threshold:.1});document.querySelectorAll('.rv').forEach(el=>io.observe(el))})();
+
+function count(el){const t=+el.dataset.target,dur=2000,s=performance.now();(function f(n){const p=Math.min((n-s)/dur,1),e=1-Math.pow(1-p,3);el.textContent=t%1===0?Math.round(e*t):(e*t).toFixed(1);if(p<1)requestAnimationFrame(f)})(s)}
+(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(count);io.unobserve(e.target)}}),{threshold:.3});document.querySelectorAll('.hnums,.statswrap,.trust-grid').forEach(el=>io.observe(el))})();
+
+function startTimer(){
+  let time=17100;
+  const timerEl=document.getElementById('promoTimer');
+  setInterval(()=>{
+    const h=Math.floor(time/3600).toString().padStart(2,'0');
+    const m=Math.floor((time%3600)/60).toString().padStart(2,'0');
+    const s=(time%60).toString().padStart(2,'0');
+    timerEl.textContent=`${h}:${m}:${s}`;
+    time--;
+    if(time<0)time=17100;
+  },1000);
+}
+startTimer();
+
+const orderGrid=document.getElementById('orderGrid');
+const orderState=new Array(8).fill(0);
+const PRICE_PER_CAN=350;
+
+function renderOrderGrid(){
+  orderGrid.innerHTML='';
+  FLAVOR_NAMES.forEach((name,i)=>{
+    const item=document.createElement('div');
+    item.className='order-item';
+    item.innerHTML=`<img src="${FLAVOR_IMAGES[i]}" alt="${name}"/><div class="order-info"><span class="order-name">${name}</span><div class="order-controls"><button class="qty-btn" data-action="minus" data-index="${i}" aria-label="Уменьшить">−</button><span class="qty">${orderState[i]}</span><button class="qty-btn" data-action="plus" data-index="${i}" aria-label="Увеличить">+</button></div></div>`;
+    orderGrid.appendChild(item);
+  });
+  updateTotal();
+}
+
+function updateTotal(){
+  const totalCans=orderState.reduce((a,b)=>a+b,0);
+  const totalPrice=totalCans*PRICE_PER_CAN;
+  document.getElementById('totalPrice').textContent=`${totalPrice.toLocaleString()} ₸`;
+}
+
+orderGrid.addEventListener('click',e=>{
+  if(e.target.classList.contains('qty-btn')){
+    const idx=+e.target.dataset.index;
+    const action=e.target.dataset.action;
+    if(action==='plus')orderState[idx]++;
+    else if(action==='minus'&&orderState[idx]>0)orderState[idx]--;
+    renderOrderGrid();
+  }
+});
+
+// ============================================
+// 📦 ORDER BUTTON - TELEGRAM + WHATSAPP
+// ============================================
+document.getElementById('orderBtn').addEventListener('click',async ()=>{
+  const totalCans=orderState.reduce((a,b)=>a+b,0);
+  if(totalCans<1){
+    alert('Выберите хотя бы 1 банку!');
+    return;
+  }
+  
+  const btn=document.getElementById('orderBtn');
+  const ok=document.getElementById('orderOk');
+  const err=document.getElementById('orderErr');
+  
+  btn.textContent='⏳ Отправляем...';
+  btn.disabled=true;
+  ok.classList.remove('show');
+  err.classList.remove('show');
+  
+  // Формируем список заказов
+  let orderList='';
+  FLAVOR_NAMES.forEach((name,i)=>{
+    if(orderState[i]>0){
+      orderList+=`• ${name}: ${orderState[i]} шт.%0A`;
+    }
+  });
+  
+  const total=totalCans*PRICE_PER_CAN;
+  
+  const text=`🛒 *НОВЫЙ ЗАКАЗ ZYRA*
+
+📦 *Заказ:*
+${orderList}
+💰 *Итого:* ${total.toLocaleString()} ₸
+
+📅 *Дата:* ${new Date().toLocaleString('ru-RU')}
+🌐 *Сайт:* ${window.location.hostname}`;
+
+  try{
+    const response=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        chat_id:TG_CHAT_ID,
+        text:text,
+        parse_mode:'Markdown'
+      })
+    });
+    
+    const data=await response.json();
+    
+    if(data.ok){
+      ok.classList.add('show');
+      // Очищаем заказ после успешной отправки
+      orderState.fill(0);
+      renderOrderGrid();
+    }else{
+      throw new Error(data.description || 'Ошибка отправки');
+    }
+  }catch(error){
+    console.error('Order submission error:',error);
+    err.innerHTML=`❌ Ошибка: ${error.message}<br/><br/>📲 Напишите в WhatsApp:<br/><a href="https://wa.me/${WHATSAPP_NUMBER}" style="color:var(--lime)">+7 (995) 343-27-96</a>`;
+    err.classList.add('show');
+  }finally{
+    btn.innerHTML='📦 Отправить заказ в Telegram';
+    btn.disabled=false;
+    setTimeout(()=>{ok.classList.remove('show');err.classList.remove('show')},6000);
+  }
+});
+
+renderOrderGrid();
+
+const stickyCta=document.getElementById('stickyCta');
+window.addEventListener('scroll',()=>{if(scrollY>500)stickyCta.classList.add('visible');else stickyCta.classList.remove('visible');},{passive:true});
+
+// ============================================
+// 📬 CONTACT FORM SUBMISSION
+// ============================================
+document.getElementById('cForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=document.getElementById('formSubmit');
+  const ok=document.getElementById('fOk');
+  const err=document.getElementById('fErr');
+  
+  const name=document.getElementById('formName').value.trim();
+  const phone=document.getElementById('formPhone').value.trim();
+  const email=document.getElementById('formEmail').value.trim();
+  const subject=document.getElementById('formSubject').value;
+  const message=document.getElementById('formMessage').value.trim();
+  
+  btn.textContent='⏳ Отправляем...';
+  btn.disabled=true;
+  ok.classList.remove('show');
+  err.classList.remove('show');
+  
+  const text=`🎁 *Новая заявка с сайта ZYRA*
+
+👤 *Имя:* ${name}
+📞 *Телефон:* ${phone}
+📧 *Email:* ${email || 'Не указан'}
+📋 *Тема:* ${subject || 'Не выбрано'}
+💬 *Сообщение:* ${message || 'Нет сообщения'}
+
+📅 *Дата:* ${new Date().toLocaleString('ru-RU')}
+🌐 *Сайт:* ${window.location.hostname}`;
+
+  try{
+    const response=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        chat_id:TG_CHAT_ID,
+        text:text,
+        parse_mode:'Markdown'
+      })
+    });
+    
+    const data=await response.json();
+    
+    if(data.ok){
+      ok.classList.add('show');
+      e.target.reset();
+    }else{
+      console.error('Telegram Error:', data);
+      throw new Error(data.description || 'Неизвестная ошибка');
+    }
+  }catch(error){
+    console.error('Form submission error:',error);
+    err.innerHTML = `❌ Ошибка: ${error.message}<br/><br/>📲 Напишите в WhatsApp:<br/><a href="https://wa.me/${WHATSAPP_NUMBER}" style="color:var(--lime)">+7 (995) 343-27-96</a>`;
+    err.classList.add('show');
+  }finally{
+    btn.innerHTML='🎁 Получить скидку 20%';
+    btn.disabled=false;
+    setTimeout(()=>{ok.classList.remove('show');err.classList.remove('show')},6000);
+  }
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(!t)return;
+  e.preventDefault();
+  window.scrollTo({top:t.getBoundingClientRect().top+scrollY-68,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
